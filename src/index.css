@@ -1,0 +1,517 @@
+/* ==========================================================================
+   Git Doctor — single project stylesheet
+   ========================================================================== */
+
+:root {
+	--font-ui: 'Trebuchet MS', 'Segoe UI', sans-serif;
+	--font-code: 'Courier New', Courier, monospace;
+
+	--color-bg: #ffffff;
+	--color-ink: #1a1a1a;
+	--color-muted: #5a5a5a;
+	--color-border: #1a1a1a;
+
+	--color-terminal-bg: #0b0b0b;
+	--color-terminal-text: #f2f2f2;
+	--color-terminal-error: #ff8a80;
+	--color-terminal-prompt: #7fd97f;
+
+	--color-callout: #edb391;
+	--color-callout-text: #2a1608;
+
+	--color-drawer-bg: #fafafa;
+	--color-accent: #b35a1f;
+	--color-highlight-bg: #eee1d3;
+	--color-divider: #cccccc;
+
+	--radius-md: 8px;
+	--shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+:root[data-theme='dark'] {
+	--color-bg: #16181c;
+	--color-ink: #ececec;
+	--color-muted: #a3a3a3;
+	--color-border: #3a3d42;
+
+	--color-terminal-bg: #000000;
+
+	--color-drawer-bg: #1d2024;
+	--color-accent: #e08a44;
+	--color-highlight-bg: #3a2f22;
+	--color-divider: #3a3d42;
+}
+
+* {
+	box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+	height: 100%;
+}
+
+body {
+	margin: 0;
+	font-family: var(--font-ui);
+	color: var(--color-ink);
+	background: var(--color-bg);
+}
+
+code,
+pre {
+	font-family: var(--font-code);
+}
+
+button {
+	font-family: inherit;
+	cursor: pointer;
+}
+
+/* ---------- App shell ---------- */
+
+.app-shell {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+.app-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1.5rem;
+	padding: 0.85rem 1.5rem;
+	border-bottom: 2px solid var(--color-border);
+	flex-wrap: wrap;
+}
+
+.brand {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.brand-logo {
+	width: 40px;
+	height: 40px;
+	object-fit: contain;
+	border-radius: 6px;
+	flex-shrink: 0;
+}
+
+.brand h1 {
+	margin: 0;
+	font-size: 1.4rem;
+	letter-spacing: 0.02em;
+}
+
+.brand p {
+	margin: 0.15rem 0 0;
+	font-size: 0.85rem;
+	color: var(--color-muted);
+}
+
+.progress-text {
+	font-weight: bold;
+}
+
+.header-actions {
+	display: flex;
+	gap: 0.6rem;
+}
+
+.ghost-button {
+	background: transparent;
+	color: var(--color-ink);
+	border: 1.5px solid var(--color-border);
+	border-radius: var(--radius-md);
+	padding: 0.4rem 0.9rem;
+	font-size: 0.85rem;
+}
+
+.ghost-button:hover {
+	background: var(--color-accent);
+	border-color: var(--color-accent);
+	color: #fff;
+}
+
+/* ---------- Main layout: stage (left) + drawer (right) ---------- */
+
+.app-main {
+	flex: 1;
+	display: flex;
+	align-items: stretch;
+}
+
+.stage {
+	position: relative;
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 4rem 3rem;
+	min-width: 0;
+}
+
+/* ---------- Terminal ---------- */
+
+.terminal-wrap {
+	position: relative;
+	width: min(640px, 100%);
+}
+
+.terminal {
+	position: relative;
+	z-index: 5;
+	width: 100%;
+	background: var(--color-terminal-bg);
+	border-radius: var(--radius-md);
+	box-shadow: var(--shadow-sm);
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+}
+
+.terminal-titlebar {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.5rem 0.75rem;
+	background: #1c1c1c;
+}
+
+.terminal-dot {
+	width: 11px;
+	height: 11px;
+	border-radius: 50%;
+	display: inline-block;
+}
+
+.dot-red {
+	background: #ff5f56;
+}
+
+.dot-yellow {
+	background: #ffbd2e;
+}
+
+.dot-green {
+	background: #27c93f;
+}
+
+.terminal-titletext {
+	margin-left: 0.6rem;
+	color: #aaa;
+	font-family: var(--font-code);
+	font-size: 0.78rem;
+}
+
+.terminal-body {
+	font-family: var(--font-code);
+	font-size: 0.92rem;
+	line-height: 1.5;
+	color: var(--color-terminal-text);
+	padding: 1rem 1.1rem;
+	height: 420px;
+	overflow-y: auto;
+	white-space: pre-wrap;
+	word-break: break-word;
+}
+
+.term-line {
+	min-height: 1.4em;
+}
+
+.term-error {
+	color: var(--color-terminal-error);
+}
+
+.prompt {
+	color: var(--color-terminal-prompt);
+}
+
+.term-instruction {
+	margin-top: 0.6rem;
+	color: #ffd27f;
+	font-style: italic;
+}
+
+.term-input-row {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin-top: 0.2rem;
+}
+
+.term-input {
+	flex: 1;
+	background: transparent;
+	border: none;
+	outline: none;
+	color: var(--color-terminal-text);
+	font-family: var(--font-code);
+	font-size: 0.92rem;
+}
+
+.term-run-button {
+	background: #2a2a2a;
+	color: var(--color-terminal-text);
+	border: 1px solid #444;
+	border-radius: 4px;
+	padding: 0.2rem 0.6rem;
+	font-family: var(--font-code);
+	font-size: 0.8rem;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+
+.term-run-button:hover:not(:disabled) {
+	background: #3a3a3a;
+}
+
+.term-run-button:disabled {
+	opacity: 0.5;
+}
+
+/* ---------- Callouts ---------- */
+
+.callout {
+	position: absolute;
+	z-index: 10;
+	width: 260px;
+	background: var(--color-callout);
+	color: var(--color-callout-text);
+	border-radius: var(--radius-md);
+	padding: 1rem 1.1rem;
+	box-shadow: var(--shadow-sm);
+	font-size: 0.92rem;
+	line-height: 1.4;
+	/* Callouts float in front of the terminal for readability, but must never
+	   block clicks on the command input/Run button underneath them. */
+	pointer-events: none;
+}
+
+.callout-close {
+	pointer-events: auto;
+}
+
+.callout p {
+	margin: 0.3rem 0 0;
+}
+
+.callout-close {
+	position: absolute;
+	top: 0.3rem;
+	right: 0.5rem;
+	background: transparent;
+	border: none;
+	font-size: 1.1rem;
+	line-height: 1;
+	color: var(--color-callout-text);
+}
+
+/* Callouts sit fully above or below the terminal (using the spare vertical
+   room in the stage) rather than overlapping its corners, so they never
+   cover the command output or input underneath. */
+.callout-top-right {
+	bottom: 100%;
+	margin-bottom: 1rem;
+	right: 0;
+}
+
+.callout-top-left {
+	bottom: 100%;
+	margin-bottom: 1rem;
+	left: 0;
+}
+
+.callout-bottom-right {
+	top: 100%;
+	margin-top: 1rem;
+	right: 0;
+}
+
+.callout-bottom-left {
+	top: 100%;
+	margin-top: 1rem;
+	left: 0;
+}
+
+/* ---------- Contents drawer ---------- */
+
+.drawer {
+	position: relative;
+	border-left: 2px solid var(--color-border);
+	background: var(--color-drawer-bg);
+	transition: width 0.2s ease;
+}
+
+.drawer-open {
+	width: min(360px, 34vw);
+}
+
+.drawer-closed {
+	width: 2.2rem;
+}
+
+.drawer-toggle {
+	position: absolute;
+	top: 0.75rem;
+	left: -1.05rem;
+	width: 2.1rem;
+	height: 2.1rem;
+	border-radius: 50%;
+	border: 2px solid var(--color-border);
+	background: var(--color-bg);
+	color: var(--color-ink);
+	font-size: 1rem;
+}
+
+.drawer-inner {
+	padding: 2.5rem 1.25rem 2rem;
+	height: 100%;
+	overflow-y: auto;
+}
+
+.drawer h2 {
+	font-size: 1rem;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	border-bottom: 1px solid var(--color-divider);
+	padding-bottom: 0.3rem;
+	margin: 1.4rem 0 0.6rem;
+}
+
+.drawer h2:first-child {
+	margin-top: 0;
+}
+
+.lesson-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.lesson-link {
+	display: block;
+	width: 100%;
+	text-align: left;
+	background: transparent;
+	border: none;
+	padding: 0.35rem 0.4rem;
+	border-radius: 6px;
+	font-size: 0.88rem;
+	color: var(--color-ink);
+}
+
+.lesson-link.status-upcoming {
+	color: #9a9a9a;
+}
+
+.lesson-link.status-current {
+	font-weight: bold;
+}
+
+.lesson-link.viewing {
+	background: var(--color-highlight-bg);
+}
+
+.lesson-link:hover {
+	background: var(--color-highlight-bg);
+}
+
+.back-to-current {
+	background: var(--color-accent);
+	color: #fff;
+	border: none;
+	border-radius: var(--radius-md);
+	padding: 0.4rem 0.7rem;
+	font-size: 0.8rem;
+	margin-bottom: 0.6rem;
+}
+
+.lesson-intro {
+	font-size: 0.9rem;
+	color: var(--color-muted);
+}
+
+.note-block {
+	margin-bottom: 1rem;
+	padding-bottom: 0.8rem;
+	border-bottom: 1px dashed var(--color-divider);
+}
+
+.note-instruction {
+	font-family: var(--font-code);
+	font-size: 0.82rem;
+	background: var(--color-highlight-bg);
+	display: inline-block;
+	padding: 0.15rem 0.4rem;
+	border-radius: 4px;
+	margin: 0 0 0.4rem;
+}
+
+.note-block p {
+	font-size: 0.88rem;
+	margin: 0.3rem 0;
+}
+
+.cheat-sheet {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.82rem;
+}
+
+.cheat-sheet td {
+	padding: 0.3rem 0.3rem;
+	border-bottom: 1px solid var(--color-divider);
+	vertical-align: top;
+}
+
+.cheat-command {
+	font-family: var(--font-code);
+	white-space: nowrap;
+	color: var(--color-accent);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+	.app-main {
+		flex-direction: column;
+	}
+
+	.stage {
+		padding: 2.5rem 1rem 6rem;
+	}
+
+	/* Corner-overlap positioning only works with room to spare; on narrow
+	   screens the callout instead flows as a normal block under the terminal. */
+	.terminal-wrap {
+		display: flex;
+		flex-direction: column;
+		gap: 1rem;
+	}
+
+	.callout {
+		position: static;
+		width: 100%;
+		font-size: 0.88rem;
+	}
+
+	.drawer {
+		border-left: none;
+		border-top: 2px solid var(--color-border);
+	}
+
+	.drawer-open {
+		width: 100%;
+	}
+
+	.drawer-toggle {
+		top: -1.05rem;
+		left: 1rem;
+	}
+}
